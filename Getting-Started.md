@@ -1,8 +1,7 @@
----
-author: Brian Thomas Ross
-email: ML@BrianThomasRoss.com
-
----
+<!--
+Author: Brian Thomas Ross
+Email: ML@BrianThomasRoss.com
+-->
 
 Getting Started
 =============
@@ -99,7 +98,7 @@ You aren't gonna need it - Write the code needed for the current situation
 import this
 ```
 
-```shell
+```text
 The Zen of Python, by Tim Peters
 
 Beautiful is better than ugly.
@@ -130,6 +129,7 @@ Model API
 
 The model API exists to provide ease of access, and usability to developers while interfacing with the model produced by Penn Medicine. Any modifications to this interface should take care to ensure the validity of the model, and as such will be heavily scrutinized. Those unfamiliar with [predictive modeling](https://en.wikipedia.org/wiki/Predictive_modelling) techniques should seek out any of the many resources available online.
 
+```
 Here are some excellent resources to that end:
 
 - [**The Elements of Statistical Learning**](https://web.stanford.edu/~hastie/ElemStatLearn//printings/ESLII_print10.pdf). *Hastie, R. Tibshirani, and J. Friedman.* (**2001**)
@@ -139,8 +139,9 @@ Here are some excellent resources to that end:
 - [**Andrew Ng's Coursera**](https://www.coursera.org/learn/machine-learning#syllabus)
 
 - **[Stanford cs229](https://see.stanford.edu/Course/CS229),** also taught by Andrew Ng
+```
 
-  
+
 
 ---
 
@@ -153,35 +154,23 @@ The API is broken down into the following components:
 - parameter
 - validator
 - model
-- distribution
-- 
 - simulation
 
 
 
 ### <u>Parameters</u>
 
-
-
 These are the model parameters interpreted as class objects. The model parameters are handled globally by the `ChimeParameters` class, which attempts to preserve the validity of the model by treating each set of parameters as an immutable object. 
-
-
 
 **Consider the following**:
 
-
-
 We have the parameters foo, bar, and baz with values as described below
-
-
 
 ```
 ChimeParameters.foo.set(37.3)
 ChimeParameters.bar.set("spam")
 ChimeParameters.baz.set(42)
 ```
-
-
 
 **Each parameter has the following values**
 
@@ -194,12 +183,9 @@ ChimeParameters.baz.set(42)
 |  **validators**   | a list of callable functions which validate parameter values |
 |  **description**  | short string type description of the parameter               |
 
-
-
 **This metadata is accessible through -** 
 
-`ChimeParameters.<parameter>.get.<attribute>`
---
+## `ChimeParameters.<parameter>.get.<attribute>`
 
 ```python
 ChimeParameters.foo.get.dtype
@@ -213,26 +199,15 @@ Current global parameter state can also be accessed with the same dot syntax.  F
 
 `ChimeParameters.foo.get.current`
 
-
-
 **using**
 
-
-
-`ChimeParameters.all`
----
+## `ChimeParameters.all`
 
 **will return**
 
 ```shell
 Parameters(foo=foobar, bar="spam", baz=42)
 ```
-
-
-
-
-
-
 
 Web Application
 -----------------------
@@ -243,4 +218,59 @@ The chime2 web application can be broken down into two main components:
 - the **back-end**, which is a [flask](https://flask.palletsprojects.com/en/1.1.x/) server utilizing several 
 
 Both of these components fit swimmingly into the [Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) design pattern and it is enforced throughout.
+
+### File Structure Outline of the Application 
+(without initialization files)
+
+```text
+├── app
+│  ├── dashboard
+│  │  │
+│  │  ├── callback
+│  │  ├── component
+│  │  ├── page
+│  │  ├── service
+│  │  └── utils
+│  ├── server
+│  │  │
+│  │  ├── dto
+│  │  ├── model
+│  │  ├── route
+│  │  ├── service
+│  │  └── extensions.py
+│  ├── _config.py
+│  └── _typing.py
+├── assets
+├── bin
+│  └── install.sh
+├── localization
+│  └── en
+├── var
+│   └── chime.log
+└── chime2.py
+```
+
+### Dashboard
+
+---
+
+Dash instance and subcomponents defined here and downstream.
+
+#### callback
+
+Callbacks are controllers, they manage the flow of information from view to model. Callbacks should be associated with a component, and should reside under a top level class object the same name as the component  to which they are associated. One callback per method.
+
+**component**
+
+components define the view portion of the application, a component may consist of subcomponents, but an entire page is never a component - it is a page.
+
+**page**
+
+Pages define the layout at app endpoints.
+
+**service**
+
+
+
+**util**
 
