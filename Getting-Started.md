@@ -129,7 +129,6 @@ Model API
 
 The model API exists to provide ease of access, and usability to developers while interfacing with the model produced by Penn Medicine. Any modifications to this interface should take care to ensure the validity of the model, and as such will be heavily scrutinized. Those unfamiliar with [predictive modeling](https://en.wikipedia.org/wiki/Predictive_modelling) techniques should seek out any of the many resources available online.
 
-```
 Here are some excellent resources to that end:
 
 - [**The Elements of Statistical Learning**](https://web.stanford.edu/~hastie/ElemStatLearn//printings/ESLII_print10.pdf). *Hastie, R. Tibshirani, and J. Friedman.* (**2001**)
@@ -139,7 +138,6 @@ Here are some excellent resources to that end:
 - [**Andrew Ng's Coursera**](https://www.coursera.org/learn/machine-learning#syllabus)
 
 - **[Stanford cs229](https://see.stanford.edu/Course/CS229),** also taught by Andrew Ng
-```
 
 
 
